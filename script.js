@@ -78,7 +78,6 @@ class PoissonDistribution extends ComputeKai {
             this.ef.push(Number(px.toFixed(4)));
         }
 
-        // Fix rounding mismatch
         let efSum = this.ef.reduce((a, b) => a + b, 0);
         let obsSum = this.sumF();
         let diff = obsSum - efSum;
@@ -95,11 +94,6 @@ class PoissonDistribution extends ComputeKai {
     }
 }
 
-/*****************************************
- *  UI LOGIC
- *****************************************/
-
-// Grab elements
 const selectBox = document.getElementById("dist");
 const binForm = document.getElementById("binForm");
 const poiForm = document.getElementById("poiForm");
@@ -108,12 +102,10 @@ const poiSection = document.getElementById("poisson");
 const resultBox = document.getElementById("resultBox");
 const resText = document.getElementById("res-text");
 
-// Initial state
 binSection.style.display = "none";
 poiSection.style.display = "none";
 resultBox.style.display = "none";
 
-// Dropdown change – show/hide sections
 selectBox.addEventListener("change", () => {
     const val = selectBox.value;
     if (val === "binomial") {
@@ -131,7 +123,6 @@ selectBox.addEventListener("change", () => {
     }
 });
 
-// Helper: parse comma-separated numbers
 function parseNumberList(str) {
     return str
         .split(",")
@@ -140,9 +131,6 @@ function parseNumberList(str) {
         .map(Number);
 }
 
-/*****************************************
- *  HANDLE BINOMIAL SUBMIT
- *****************************************/
 binForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -165,9 +153,6 @@ binForm.addEventListener("submit", (e) => {
     resultBox.style.display = "flex";
 });
 
-/*****************************************
- *  HANDLE POISSON SUBMIT
- *****************************************/
 poiForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
