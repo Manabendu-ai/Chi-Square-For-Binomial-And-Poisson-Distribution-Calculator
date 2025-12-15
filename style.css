@@ -1,0 +1,134 @@
+*{
+    margin: 0;
+    padding: 10;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+
+.title-el{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 30px;
+    width: 100%;
+    background-color: #ffe4ad;
+}
+
+.title-el p{
+    text-align: center;
+}
+
+.distro{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 30px;
+    background-color: #d5f9a8;
+    font-size: 20px;
+    width: 100%;
+    gap: 10px;
+}
+
+.distro label, select{
+    margin: 0 10px;
+}
+
+.distro select{
+    font-size: 18px;
+    padding: 5px 20px;
+    border: 2px solid green;
+    border-radius: 8px;
+    background-color: #7ff783;
+}
+
+.binomial{
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 30px;
+    background-color: #d4c1ff;
+    font-size: 20px;
+    width: 100%;
+    gap: 10px;
+}
+
+.binomial p{
+    margin-bottom: -10px;
+    font-style: italic;
+    color: #1b054e;
+}
+
+.poisson{
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 30px;
+    background-color: #d4c1ff;
+    font-size: 20px;
+    width: 100%;
+    gap: 10px;
+}
+
+.poisson p{
+    margin-bottom: -10px;
+    font-style: italic;
+    color: #1b054e;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 30px;
+    width: 100%;
+    gap: 10px;
+}
+
+form input{
+    font-size: 18px;
+    padding: 5px 20px;
+    border: 2px solid rgb(110, 11, 215);
+    border-radius: 8px;
+    text-align: center;
+}
+
+form button{
+    margin-top: 10px;
+    font-size: 18px;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #6932eb;
+    color: white;
+    margin-bottom: -20px;
+
+}
+
+.res{
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 30px;
+    background-color: #c9f4ff;
+    font-size: 20px;
+    width: 100%;
+    gap: 10px;
+
+}
+
+

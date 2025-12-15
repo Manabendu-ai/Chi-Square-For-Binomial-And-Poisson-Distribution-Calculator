@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compute Chi-Square</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="title-el">
+        <h1>RikuAI</h1>
+        <p>Compute Chi-Square (X<sup>2</sup>) value for Binomial and Poisson Distribution</p>
+    </div>
+
+    <div class="distro">
+        <label for="dist">Choose the Distribution</label>
+        <select name="dist" id="dist">
+            <option value="select">Select</option>
+            <option value="binomial">Binomial</option>
+            <option value="poisson">Poisson</option>
+        </select>
+    </div>
+
+    <!-- BINOMIAL FORM -->
+    <div class="binomial" id="binomial">
+        <p>Enter The Required Fields (Binomial)</p>
+        <form id="binForm">
+            <input type="text" placeholder="Number of Classes Xi" id="xi_b">
+            <input type="text" placeholder="Observed Frequencies (comma-separated)" id="Ofi_b">
+            <input type="text" placeholder="Total Trials (N)" id="trials_b">
+            <input type="text" placeholder="Value of n (number of trials per experiment)" id="n_b">
+            <input type="text" placeholder="Probability p" id="p_b">
+            <button type="submit" id="computeBin">Compute X<sup>2</sup></button>
+        </form>
+    </div>
+
+    <!-- POISSON FORM -->
+    <div class="poisson" id="poisson">
+        <p>Enter The Required Fields (Poisson)</p>
+        <form id="poiForm">
+            <input type="text" placeholder="Number of Classes Xi" id="xi_p">
+            <input type="text" placeholder="Observed Frequencies (comma-separated)" id="Ofi_p">
+            <input type="text" placeholder="Total Trials (optional, leave blank)" id="trials_p">
+            <button type="submit" id="computePoi">Compute X<sup>2</sup></button>
+        </form>
+    </div>
+
+    <!-- RESULT -->
+    <div class="res" id="resultBox">
+        <p id="res-text">Computed X<sup>2</sup>: </p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
