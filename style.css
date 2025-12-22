@@ -119,16 +119,18 @@ form button{
 }
 
 .res{
-    display: none;
+    display: flex;
     flex-direction: column;
-    justify-content: center;
+    /* justify-content: center; */
     align-items: center;
     padding: 20px 30px;
     background-color: #c9f4ff;
     font-size: 20px;
     width: 100%;
     gap: 10px;
-
 }
 
+/* #res-id{
+    text-align: center;
+} */
 

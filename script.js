@@ -12,6 +12,10 @@ class ComputeKai {
         }
         return Number(sum.toFixed(4));
     }
+
+    checkHypothesis(cv){
+        return this.kaiSq() < cv;
+    }
 }
 
 class Binomial extends ComputeKai {
@@ -101,25 +105,30 @@ const binSection = document.getElementById("binomial");
 const poiSection = document.getElementById("poisson");
 const resultBox = document.getElementById("resultBox");
 const resText = document.getElementById("res-text");
+let verBox = document.getElementById("verdictBox");
+const vrText = document.getElementById("vr-text");
 
 binSection.style.display = "none";
 poiSection.style.display = "none";
 resultBox.style.display = "none";
+verBox.style.display = "none";
 
 selectBox.addEventListener("change", () => {
     const val = selectBox.value;
+    resultBox.style.display = "none";
+    verBox.style.display = "none";
     if (val === "binomial") {
         binSection.style.display = "flex";
         poiSection.style.display = "none";
-        resultBox.style.display = "none";
+        
     } else if (val === "poisson") {
         poiSection.style.display = "flex";
         binSection.style.display = "none";
-        resultBox.style.display = "none";
+   
     } else {
         binSection.style.display = "none";
         poiSection.style.display = "none";
-        resultBox.style.display = "none";
+       
     }
 });
 
@@ -139,18 +148,37 @@ binForm.addEventListener("submit", (e) => {
     const trials = Number(document.getElementById("trials_b").value);
     const n = Number(document.getElementById("n_b").value);
     const p = Number(document.getElementById("p_b").value);
+    const cv = Number(document.getElementById("cv").value);
     const q = 1 - p;
 
     if (!Xi || Ofi.length !== Xi || isNaN(trials) || isNaN(n) || isNaN(p)) {
         alert("Please enter valid values. Make sure Observed Frequencies count = Xi.");
         return;
     }
+    if (isNaN(cv)) {
+        alert("Please enter a valid critical value (cv).");
+        return;
+    }
+
 
     const bi = new Binomial(Xi, Ofi, n, p, q, trials);
     const result = bi.computeKaiSq().chiSq;
+    const hypo = bi.checkHypothesis(cv) ? "Accepted!" : "Rejected!";
+    let sym = ">";
+    if(hypo==="Accepted!"){
+        sym = "<"
+    }
 
-    resText.innerHTML = "Computed X<sup>2</sup> (Binomial): " + result;
+    const output = `Computed X<sup>2</sup> (Binomial): ${result}`
+    const ver = `${result} ${sym} ${cv}<br> H<sub>0</sub> ${hypo}`
+    resText.innerHTML = output;
+    vrText.innerHTML = ver;
+    verBox.style.display = "flex";
+    verBox.style.backgroundColor = hypo==="Accepted!" 
+    ? "rgba(35, 254, 65, 1)"
+    : "rgb(247, 136, 136)";
     resultBox.style.display = "flex";
+    
 });
 
 poiForm.addEventListener("submit", (e) => {
@@ -160,6 +188,12 @@ poiForm.addEventListener("submit", (e) => {
     const Ofi = parseNumberList(document.getElementById("Ofi_p").value);
     const trialsInput = document.getElementById("trials_p").value.trim();
     const trials = trialsInput === "" ? null : Number(trialsInput);
+    const cv = Number(document.getElementById("cvp").value);
+
+    if (isNaN(cv)) {
+        alert("Please enter a valid critical value (cv).");
+        return;
+    }
 
     if (!Xi || Ofi.length !== Xi) {
         alert("Please enter valid values. Make sure Observed Frequencies count = Xi.");
@@ -168,7 +202,20 @@ poiForm.addEventListener("submit", (e) => {
 
     const poi = new PoissonDistribution(Xi, Ofi, trials);
     const result = poi.computeKaiSq().chiSq;
+    const hypo = poi.checkHypothesis(cv) ? "Accepted!" : "Rejected!";
+    let sym = ">";
+    if(hypo==="Accepted!"){
+        sym = "<"
+    }
 
-    resText.innerHTML = "Computed X<sup>2</sup> (Poisson): " + result;
+    const output = `Computed X<sup>2</sup> (Poisson): ${result}`
+    const ver = `${result} ${sym} ${cv}<br> H<sub>0</sub> ${hypo}`
+    resText.innerHTML = output;
+    vrText.innerHTML = ver;
+    verBox.style.display = "flex";
+    verBox.style.backgroundColor = hypo==="Accepted!" 
+    ? "rgba(35, 254, 65, 1)"
+    : "rgb(247, 136, 136)";
+    
     resultBox.style.display = "flex";
 });

@@ -30,6 +30,7 @@
             <input type="text" placeholder="Total Trials (N)" id="trials_b">
             <input type="text" placeholder="Value of n (number of trials per experiment)" id="n_b">
             <input type="text" placeholder="Probability p" id="p_b">
+            <input type="text" placeholder="Critical Value" id="cv">
             <button type="submit" id="computeBin">Compute X<sup>2</sup></button>
         </form>
     </div>
@@ -41,6 +42,7 @@
             <input type="text" placeholder="Number of Classes Xi" id="xi_p">
             <input type="text" placeholder="Observed Frequencies (comma-separated)" id="Ofi_p">
             <input type="text" placeholder="Total Trials (optional, leave blank)" id="trials_p">
+            <input type="text" placeholder="Critical Value" id="cvp">
             <button type="submit" id="computePoi">Compute X<sup>2</sup></button>
         </form>
     </div>
@@ -48,6 +50,9 @@
     <!-- RESULT -->
     <div class="res" id="resultBox">
         <p id="res-text">Computed X<sup>2</sup>: </p>
+    </div>
+    <div class="res" id="verdictBox" style="background-color: rgb(247, 136, 136);">
+        <p id="vr-text">11.7 > 5.5<br> H<sub>0</sub> Rejected </p>
     </div>
 
     <script src="script.js"></script>
